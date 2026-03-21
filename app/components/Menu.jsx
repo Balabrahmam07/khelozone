@@ -3,7 +3,7 @@ const menuItems = [
     title: "MENU",
     items: [
       {
-        icon: "/home.png",
+        icon: "./home.png",
         label: "Home",
         href: "/",
         visible: ["admin", "academy", "user"],
@@ -27,9 +27,9 @@ const menuItems = [
         visible: ["admin"],
       },
       {
-        icon: "/approval-white.png",
+        icon: "./approval-white.png",
         label: "Approvals",
-        href: "/list/approvals",
+        href: "./list/approvals",
         visible: ["admin"],
       },
       {

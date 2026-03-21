@@ -103,7 +103,7 @@ const menuItems = [
         icon: "./logout.png",
         label: "Logout",
         href: "./logout",
-        visible: ["admin", "teacher", "student", "parent"],
+        visible: ["admin", "academy","user"],
       },
     ],
   },
@@ -119,7 +119,9 @@ const Menu = ({ role }) => {
     <div className='mt-4 text-sm'>
       {
         menuItems.map((section) => {
-          const visibleItems = section.items.filter((item) => item.visible.includes(role));
+          const visibleItems = section.items.filter((item) =>
+                item.visible.includes(role?.toLowerCase())
+          );
 
           if (visibleItems.length === 0) return null;
 

@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  devIndicators : false,
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+   output: "export", // Enables static export
+   basePath: "/<repository-name>", // Replace with your GitHub repository name
+   images: { unoptimized: true }, // Disable server-based image optimization
+   reactStrictMode: true,
 };
-
-export default nextConfig;
+module.exports = nextConfig;

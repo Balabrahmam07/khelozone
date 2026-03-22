@@ -1,13 +1,16 @@
 import type { NextConfig } from "next";
 
+const isProd = process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
-  output: "export",            // Static export for GitHub Pages
-  basePath: "/khelozone",      // Your repository name
-  assetPrefix: "/khelozone/",  // Fixes images, CSS, JS paths
+  output: "export", // Static export for GitHub Pages
+  basePath: isProd ? "/khelozone" : "",
+  assetPrefix: isProd ? "/khelozone/" : undefined,
   images: {
-    unoptimized: true          // Required for static export
+    unoptimized: true, // Required for static export
   },
-  reactStrictMode: true
+  reactStrictMode: true,
+  devIndicators: false
 };
 
 export default nextConfig;

@@ -139,6 +139,6 @@ export const faqs = [
   { q: "How do I register my academy?",      a: "Click 'Register Academy', complete your academy profile, upload court photos, set your slot schedule and pricing. Our team verifies and goes live within 24 hours." },
   { q: "Which sports are supported?",        a: "Cricket, Badminton, Football, Tennis, Swimming, Basketball, Volleyball, Kabaddi, Hockey, Table Tennis — with more being added every month." },
   { q: "Can I cancel or reschedule?",        a: "Free cancellation up to 4 hours before your slot — refunded straight to your wallet. Rescheduling is free up to 2 hours before. Late cancellations incur a 50% fee." },
-  { q: "Which cities is KheloZone live in?", a: "Currently live in Hyderabad, Bengaluru, Chennai, Mumbai, and Pune. New cities launch every quarter — sign up to get notified when we reach yours." },
-  { q: "How do academy earnings work?",      a: "Weekly bank settlements straight to your registered account. Every transaction is tracked in real time on your academy earnings dashboard." },
+  { q: "Which cities is KheloZone live in?", a: "Currently live in Hyderabad, sign up to get notified when we reach yours." },
+  // { q: "How do academy earnings work?",      a: "Weekly bank settlements straight to your registered account. Every transaction is tracked in real time on your academy earnings dashboard." },
 ];

@@ -33,9 +33,9 @@ const FAQSection = () => {
                         <span className="text-[13px] font-bold text-gray-900 flex-1">{faq.q}</span>
                         <span
                         className="text-[22px] font-bold text-green-600 flex-shrink-0 leading-none transition-transform duration-200"
-                        style={{ transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}
+                        style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
                         >
-                        +
+                        ⌵
                         </span>
                     </div>
                     {isOpen && (

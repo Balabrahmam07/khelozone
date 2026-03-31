@@ -3,7 +3,7 @@ import {heroAvatars} from '@/lib/data'
 
 const WelcomeSection = () => {
   return (
-    <section className='relative text-center py-20 px-5 overflow-hidden bg-white'>
+    <section className='relative text-center py-20 px-5 overflow-hidden bg-white h-110'>
 
         {/* Radial glow */}
         <div
@@ -21,11 +21,7 @@ const WelcomeSection = () => {
             Play More. <span className='text-purple-500'>Stress Less.</span>
         </h1>
 
-        {/* Subtext  */}
-        <p className='animate-fadeUp [animation-delay:200ms] text-[clamp(14px,1.5vw,18px)] text-gray-500 max-w-xl mx-auto mb-8 leading-relaxed'>
-            KheloZone connects players with the best sports courts and academies near them — instantly.
-        Badminton, Cricket, Football, Tennis and more. Find a court, book a slot, show up and play.
-        </p>
+        
 
         {/* Avatar row  */}
         <div className="animate-fadeup [animation-delay-300ms] flex items-center justify-center gap-3 mb-8 flex-wrap">

@@ -40,10 +40,12 @@ export default function SportsMarquee() {
 
             {/* Row 1 - scrolls left  */}
             <div 
-                className="overflow-hidden mb-2.5"
+                className="overflow-x-auto mb-2.5 scrollbar-hide"
                 style={{
                     WebkitMaskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
                     maskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
+                    scrollbarWidth: 'none', 
+                    msOverflowStyle: 'none',
                 }}>
                 <div className="flex gap-3 w-max animate-marqueeLeft hover:[animation-play-state:paused]">
                     {row1.map((s, i) => (
@@ -57,10 +59,12 @@ export default function SportsMarquee() {
 
             {/* Row 2 - scrolls right  */}
             <div 
-                className="overflow-hidden mb-2.5"
+                className="overflow-x-auto mb-2.5 scrollbar-hide"
                 style={{
                     WebkitMaskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
                     maskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
+                    scrollbarWidth: 'none', 
+                    msOverflowStyle: 'none',
                 }}>
                 <div className="flex gap-3 w-max animate-marqueeRight hover:[animation-play-state:paused]">
                     {row2.map((s, i) => (

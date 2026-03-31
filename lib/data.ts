@@ -81,17 +81,17 @@ export const heroAvatars = [
 
 
 
-export var sports = [
-  {n:"Cricket",      e:"🏏", img:"https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=280&h=160&fit=crop&auto=format"},
-  {n:"Badminton",    e:"🏸", img:"https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=280&h=160&fit=crop&auto=format"},
-  {n:"Football",     e:"⚽", img:"https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=280&h=160&fit=crop&auto=format"},
-  {n:"Tennis",       e:"🎾", img:"https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=280&h=160&fit=crop&auto=format"},
-  {n:"Swimming",     e:"🏊", img:"https://images.unsplash.com/photo-1530549387789-4c1017266635?w=280&h=160&fit=crop&auto=format"},
-  {n:"Basketball",   e:"🏀", img:"https://images.unsplash.com/photo-1546519638-68e109498ffc?w=280&h=160&fit=crop&auto=format"},
-  {n:"Volleyball",   e:"🏐", img:"https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=280&h=160&fit=crop&auto=format"},
+export const sports = [
+  {n:"Cricket",      e:"🏏", img:"https://media.istockphoto.com/id/1292871532/photo/cricket-ball-hitting-the-stumps.jpg?s=612x612&w=0&k=20&c=i3_-rTUj3CEIsgslJFfc-ZEzCxTHPWkmlGYw_qtnQjE="},
+  {n:"Badminton",    e:"🏸", img:"https://media.istockphoto.com/id/1766322442/photo/shuttlecock-on-blue-and-orange-background-abstract-concept.jpg?s=612x612&w=0&k=20&c=BZFk53p-IhFCIydoufMuoiaDbBUTk_5Dr6fBbRK4yzk="},
+  {n:"Football",     e:"⚽", img:"https://images.unsplash.com/photo-1617144519956-bba853571334?q=80&w=1164&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+  {n:"Tennis",       e:"🎾", img:"https://media.istockphoto.com/id/1469902812/photo/three-tennis-balls-and-tennis-racket-on-blue-tennis-court-with-lines-3d-rendering-flat-lay.jpg?s=612x612&w=0&k=20&c=diRdVNXEkowZQg0XldCZ4iHlamlQvy2ZDnWKBQfi1wc="},
+  {n:"Swimming",     e:"🏊", img:"https://media.istockphoto.com/id/531629219/photo/young-swimmer.jpg?s=612x612&w=0&k=20&c=GihwMen_vat2TD8o1gw1UYXbs4RzBBxJ6_8isOV1Bic="},
+  {n:"Basketball",   e:"🏀", img:"https://plus.unsplash.com/premium_photo-1685047973585-b3ca4726e068?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDI5fHx8ZW58MHx8fHx8"},
+  {n:"Volleyball",   e:"🏐", img:"https://plus.unsplash.com/premium_photo-1719262671541-05d0b43c2c5d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDl8fHZvbGxleWJhbGx8ZW58MHx8MHx8fDA%3D"},
   // {n:"Kabaddi",      e:"🤼", img:"https://images.unsplash.com/photo-1540747913346-19212a4f89f6?w=280&h=160&fit=crop&auto=format"},
   {n:"Hockey",       e:"🏑", img:"https://images.unsplash.com/photo-1580692475446-c2fabbbbf835?w=280&h=160&fit=crop&auto=format"},
-  {n:"Table Tennis", e:"🏓", img:"https://images.unsplash.com/photo-1534158914592-062992fbe900?w=280&h=160&fit=crop&auto=format"},
+  {n:"Table Tennis", e:"🏓", img:"https://images.unsplash.com/photo-1611251135345-18c56206b863?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8dGFibGUlMjB0ZW5uaXN8ZW58MHx8MHx8fDA%3D"},
 ];
 
 export interface Court {
@@ -107,13 +107,13 @@ export interface Court {
 }
 
 export const courts: Court[] = [
-  { name: "Smash Badminton Hub",   sport: "Badminton",  dist: "1.2 km", rating: "4.8", price: "₹350/hr", slots: 4, tag: "Popular",   tagColor: "#16a34a", img: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=320&h=180&fit=crop&auto=format" },
-  { name: "Green Turf Football",   sport: "Football",   dist: "2.1 km", rating: "4.6", price: "₹800/hr", slots: 2, tag: "Few Slots", tagColor: "#dc2626", img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=320&h=180&fit=crop&auto=format" },
-  { name: "CourtKing Tennis",      sport: "Tennis",     dist: "2.4 km", rating: "4.7", price: "₹400/hr", slots: 6, tag: "Top Rated", tagColor: "#2563eb", img: "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=320&h=180&fit=crop&auto=format" },
-  { name: "KreedaBox Cricket",     sport: "Cricket",    dist: "3.0 km", rating: "4.5", price: "₹600/hr", slots: 3, tag: "",          tagColor: "",        img: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=320&h=180&fit=crop&auto=format" },
-  { name: "AquaPro Swimming Club", sport: "Swimming",   dist: "3.5 km", rating: "4.9", price: "₹500/hr", slots: 8, tag: "Top Rated", tagColor: "#2563eb", img: "https://images.unsplash.com/photo-1530549387789-4c1017266635?w=320&h=180&fit=crop&auto=format" },
-  { name: "Slam Dunk Basketball",  sport: "Basketball", dist: "4.0 km", rating: "4.4", price: "₹450/hr", slots: 5, tag: "",          tagColor: "",        img: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=320&h=180&fit=crop&auto=format" },
-  { name: "AcePlay Volleyball",    sport: "Volleyball", dist: "4.8 km", rating: "4.3", price: "₹300/hr", slots: 7, tag: "New",       tagColor: "#7c3aed", img: "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=320&h=180&fit=crop&auto=format" },
+  { name: "Smash Badminton Hub",   sport: "Badminton",  dist: "1.2 km", rating: "4.8", price: "₹350/hr", slots: 4, tag: "Popular",   tagColor: "#16a34a", img: "https://media.istockphoto.com/id/1047166634/photo/view-of-the-sports-playground-in-the-park-with-artificial-grass-and-a-stretched-net-on-a.jpg?s=612x612&w=0&k=20&c=2dOohrqkZOnOv2nqYOsgmRlKDp9NGcoOy4pYMf9W7M4=" },
+  { name: "Green Turf Football",   sport: "Football",   dist: "2.1 km", rating: "4.6", price: "₹800/hr", slots: 2, tag: "Few Slots", tagColor: "#dc2626", img: "https://media.istockphoto.com/id/520999573/photo/indoor-soccer-football-field.jpg?s=612x612&w=0&k=20&c=X2PinGm51YPcqCAFCqDh7GvJxoG2WnJ19aadfRYk2dI=" },
+  { name: "CourtKing Tennis",      sport: "Tennis",     dist: "2.4 km", rating: "4.7", price: "₹400/hr", slots: 6, tag: "Top Rated", tagColor: "#2563eb", img: "https://media.istockphoto.com/id/157427238/photo/tennis-hard-court.jpg?s=612x612&w=0&k=20&c=Y6gVG4eh5L2z9Pf7cjKl_bYRVAKDn1jRfS1F2ZErglE=" },
+  { name: "KreedaBox Cricket",     sport: "Cricket",    dist: "3.0 km", rating: "4.5", price: "₹600/hr", slots: 3, tag: "",          tagColor: "",        img: "https://media.istockphoto.com/id/831979510/photo/a-cricket-pratice-net-on-green-grass-in-melbourne-victoria-australia.jpg?s=612x612&w=0&k=20&c=3DBw3Se2v2i2FXxpAJgmA7wGd0wuZGeNPh9rnaUmOnI=" },
+  { name: "AquaPro Swimming Club", sport: "Swimming",   dist: "3.5 km", rating: "4.9", price: "₹500/hr", slots: 8, tag: "Top Rated", tagColor: "#2563eb", img: "https://images.unsplash.com/photo-1558658862-77693bcc4e97?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aW5kb29yJTIwc3dpbW1pbmclMjBwb29sfGVufDB8fDB8fHww" },
+  { name: "Slam Dunk Basketball",  sport: "Basketball", dist: "4.0 km", rating: "4.4", price: "₹450/hr", slots: 5, tag: "",          tagColor: "",        img: "https://media.istockphoto.com/id/2245174740/photo/outdoor-public-basket-ball-court-near-residential-area.webp?a=1&b=1&s=612x612&w=0&k=20&c=ZgR4JPElG2qBUIL5sqToeRSiov2E4GtpoBWnbwWlcIg=" },
+  { name: "AcePlay Volleyball",    sport: "Volleyball", dist: "4.8 km", rating: "4.3", price: "₹300/hr", slots: 7, tag: "New",       tagColor: "#7c3aed", img: "https://media.istockphoto.com/id/2170415813/photo/an-outdoor-volleyball-court-with-a-blue-surface-and-a-metal-fence-in-the-city-park.jpg?s=612x612&w=0&k=20&c=8LxzeJ7RdUNQ3RpzYgGr_89C0luo06i-d-tOw6Wymq4=" },
 ];
 
 // export const features = [

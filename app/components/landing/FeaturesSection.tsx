@@ -20,7 +20,7 @@ const FeaturesSection = () => {
         {/* Grid  */}
 
         {/* <div className="grid grid-cols-[repeat(auto-fit, minmax(230px,1fr))] gap-4 max-w-6xl mx-auto"> */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 gap-4 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 gap-4 max-w-6xl mx-auto p-2.5">
 
             {
                 features.map((f)=>{

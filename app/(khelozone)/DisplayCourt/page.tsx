@@ -3,7 +3,7 @@
 
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Suspense, useState } from 'react';
-import { courts, swimmingPoolsDetailed, Court, SwimmingPool } from '@/lib/data';
+import { courts, swimmingPoolsDetailed, Court } from '@/lib/data';
 import Image from 'next/image';
 
 const timeSlots = [
@@ -12,21 +12,46 @@ const timeSlots = [
   "6:00 PM", "7:00 PM", "8:00 PM", "9:00 PM"
 ];
 
-// Card component for regular sports (Badminton, Cricket, Football, etc.)
+// Single Card component for ALL sports (including Swimming) with MULTI-SLOT support
 function SportCard({ court }: { court: Court }) {
-  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
+  // ✅ CHANGE 1: Array state instead of single string (allows multiple slots)
+  const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
   const router = useRouter();
 
-  const handleBook = () => {
-    if (!selectedSlot) {
-      alert('Please select a time slot first');
-      return;
-    }
-    router.push(`/booking?court=${encodeURIComponent(court.name)}&slot=${encodeURIComponent(selectedSlot)}`);
+  // ✅ CHANGE 2: Toggle function to add/remove slots
+  const toggleSlot = (slot: string) => {
+    setSelectedSlots(prev => 
+      prev.includes(slot) 
+        ? prev.filter(s => s !== slot)  // Remove if already selected
+        : [...prev, slot]                // Add if not selected
+    );
   };
 
+  // ✅ CHANGE 3: Extract numeric price from string (e.g., "₹350/hr" → 350)
+  const extractNumericPrice = (priceString: string) => {
+    const match = priceString.match(/₹(\d+)/);
+    return match ? parseInt(match[1]) : 0;
+  };
+
+  const pricePerSlot = extractNumericPrice(court.price);
+  const totalPrice = pricePerSlot * selectedSlots.length;
+
+  const handleBook = () => {
+    if (selectedSlots.length === 0) {
+      alert('Please select at least one time slot');
+      return;
+    }
+    
+      
+      router.push(
+        `/booking?court=${encodeURIComponent(court.name)}&slots=${encodeURIComponent(selectedSlots.join(','))}&slotCount=${selectedSlots.length}&pricePerHour=${encodeURIComponent(court.price)}&totalPrice=${totalPrice}`
+      );
+  };
+
+  
+
   return (
-    <div className="group w-full bg-white border border-gray-200 rounded-[20px] overflow-hidden cursor-pointer transition-all hover:border-green-600 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(22,163,74,0.12)]">
+    <div className="group w-full bg-white border border-gray-200 rounded-[20px] overflow-hidden cursor-pointer transition-all hover:border-green-600 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(22,163,74,0.12)]" >
       {/* Image */}
       <div className="relative w-full h-[200px] bg-green-50 overflow-hidden">
         <Image 
@@ -64,19 +89,21 @@ function SportCard({ court }: { court: Court }) {
           </span>
         </div>
 
-        {/* Time Slots */}
+        {/* Time Slots - MULTI-SELECT ENABLED */}
         <div className="mb-3">
-          <p className="text-[11px] font-semibold text-gray-700 mb-2">Select Time Slot:</p>
+          <p className="text-[11px] font-semibold text-gray-700 mb-2">
+            Select Time Slots:
+          </p>
           <div className="flex flex-wrap gap-1.5">
             {timeSlots.slice(0, 6).map((slot) => (
               <button
                 key={slot}
                 onClick={(e) => {
                   e.stopPropagation();
-                  setSelectedSlot(slot === selectedSlot ? null : slot);
+                  toggleSlot(slot);  // ✅ CHANGE 5: Use toggle instead of single select
                 }}
                 className={`text-[10px] px-2 py-1 rounded border transition-colors ${
-                  selectedSlot === slot
+                  selectedSlots.includes(slot)  // ✅ CHANGE 6: Check if in array
                     ? 'border-green-500 bg-green-500 text-white font-semibold'
                     : 'border-gray-300 text-gray-600 hover:border-green-400 hover:bg-green-50'
                 }`}
@@ -85,135 +112,25 @@ function SportCard({ court }: { court: Court }) {
               </button>
             ))}
           </div>
-          {selectedSlot && (
-            <p className="text-[10px] text-green-600 font-medium mt-1.5">
-              ✓ Selected: {selectedSlot}
-            </p>
-          )}
+          
+          
         </div>
 
+        {/* Dynamic button text based on selected slots */}
         <button
           onClick={(e) => {
             e.stopPropagation();
             handleBook();
           }}
           className={`block w-full py-2.5 text-white text-xs font-black rounded-xl transition-colors ${
-            selectedSlot
+            selectedSlots.length > 0
               ? 'bg-green-600 hover:bg-green-700'
               : 'bg-black hover:bg-gray-800'
           }`}
         >
-          {selectedSlot ? `Book ${selectedSlot}` : 'Select a Slot to Book'}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-// Pool card component for Swimming
-function PoolCard({ pool }: { pool: SwimmingPool }) {
-  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
-  const router = useRouter();
-
-  const handleBook = () => {
-    if (!selectedSlot) {
-      alert('Please select a time slot first');
-      return;
-    }
-    router.push(`/booking?pool=${encodeURIComponent(pool.name)}&slot=${encodeURIComponent(selectedSlot)}`);
-  };
-
-  return (
-    <div className="group w-full bg-white border border-gray-200 rounded-[20px] overflow-hidden cursor-pointer transition-all hover:border-green-600 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(22,163,74,0.12)]">
-      {/* Image */}
-      <div className="relative w-full h-[200px] bg-green-50 overflow-hidden">
-        <Image 
-          src={pool.img} 
-          alt={pool.name} 
-          fill 
-          className="object-cover transition-transform duration-300 group-hover:scale-105" 
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" 
-        />
-        <span
-          className="absolute top-2.5 left-2.5 text-[10px] font-bold text-white px-2.5 py-1 rounded-full z-10"
-          style={{ background: pool.isIndoor ? "#2563eb" : "#f59e0b" }}
-        >
-          {pool.isIndoor ? "Indoor" : "Outdoor"}
-        </span>
-        <span className="absolute top-2.5 right-2.5 text-[10px] font-bold text-white bg-black/50 px-2.5 py-1 rounded-full z-10">
-          ⭐ {pool.rating}
-        </span>
-      </div>
-
-      {/* Body */}
-      <div className="p-4">
-        <div className="text-[16px] font-black text-gray-900 leading-snug mb-1">{pool.name}</div>
-        <div className="text-[12px] text-gray-400 mb-2">
-          Swimming · {pool.location}
-        </div>
-        
-        {/* Features */}
-        <div className="flex flex-wrap gap-1 mb-2">
-          {pool.features.slice(0, 2).map((feature, idx) => (
-            <span key={idx} className="text-[9px] bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded">
-              {feature}
-            </span>
-          ))}
-        </div>
-        
-        {/* Pool details */}
-        <div className="text-[10px] text-gray-400 mb-3">
-          {pool.lanes} lanes · Depth: {pool.depth}
-        </div>
-
-        {/* Price */}
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-lg font-black text-green-600">₹{pool.pricePerHour}/hr</span>
-          <span className={`text-[11px] ${pool.availableSlots <= 2 ? "font-bold text-red-600" : "font-semibold text-gray-500"}`}>
-            {pool.availableSlots} slots left
-          </span>
-        </div>
-
-        {/* Time Slots */}
-        <div className="mb-3">
-          <p className="text-[11px] font-semibold text-gray-700 mb-2">Select Time Slot:</p>
-          <div className="flex flex-wrap gap-1.5">
-            {timeSlots.slice(0, 6).map((slot) => (
-              <button
-                key={slot}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedSlot(slot === selectedSlot ? null : slot);
-                }}
-                className={`text-[10px] px-2 py-1 rounded border transition-colors ${
-                  selectedSlot === slot
-                    ? 'border-green-500 bg-green-500 text-white font-semibold'
-                    : 'border-gray-300 text-gray-600 hover:border-green-400 hover:bg-green-50'
-                }`}
-              >
-                {slot}
-              </button>
-            ))}
-          </div>
-          {selectedSlot && (
-            <p className="text-[10px] text-green-600 font-medium mt-1.5">
-              ✓ Selected: {selectedSlot}
-            </p>
-          )}
-        </div>
-
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            handleBook();
-          }}
-          className={`block w-full py-2.5 text-white text-xs font-black rounded-xl transition-colors ${
-            selectedSlot
-              ? 'bg-green-600 hover:bg-green-700'
-              : 'bg-black hover:bg-gray-800'
-          }`}
-        >
-          {selectedSlot ? `Book ${selectedSlot}` : 'Select a Slot to Book'}
+          {selectedSlots.length > 0 
+            ? `Book ${selectedSlots.length} Slot${selectedSlots.length > 1 ? 's' : ''} (₹${totalPrice})` 
+            : 'Select Slots to Book'}
         </button>
       </div>
     </div>
@@ -225,17 +142,50 @@ function DisplayCourtContent() {
   const name = searchParams.get('name');
   const sportName = name ? decodeURIComponent(name) : '';
 
-  // Get data based on selected sport
+  // Convert swimming pool data to Court format
   const getSportData = () => {
     if (sportName === 'Swimming') {
-      return { data: swimmingPoolsDetailed, type: 'swimming' };
+      // Convert swimmingPoolsDetailed to match Court interface
+      const convertedPools = swimmingPoolsDetailed.map(pool => ({
+        name: pool.name,
+        sport: 'Swimming',
+        dist: pool.distance,
+        rating: pool.rating.toString(),
+        price: `₹${pool.pricePerHour}/hr`,
+        slots: pool.availableSlots,
+        tag: pool.isIndoor ? "Indoor" : "Outdoor",
+        tagColor: pool.isIndoor ? "#2563eb" : "#f59e0b",
+        img: pool.img
+      }));
+      return { data: convertedPools, type: 'sport' };
     } else {
       const filteredCourts = courts.filter(court => court.sport === sportName);
       return { data: filteredCourts, type: 'sport' };
     }
   };
 
-  const { data, type } = getSportData();
+  const getBackgroundColor = () => {
+    switch(sportName) {
+      case 'Cricket':
+        return 'bg-gradient-to-br from-green-50 to-emerald-100';
+      case 'Football':
+        return 'bg-gradient-to-br from-green-50 to-lime-100';
+      case 'Basketball':
+        return 'bg-gradient-to-br from-orange-50 to-amber-100';
+      case 'Tennis':
+        return 'bg-gradient-to-br from-yellow-50 to-green-50';
+      case 'Swimming':
+        return 'bg-gradient-to-br from-blue-50 to-cyan-100';
+      case 'Badminton':
+        return 'bg-gradient-to-br from-purple-50 to-pink-100';
+      case 'Volleyball':
+        return 'bg-gradient-to-br from-yellow-50 to-orange-100';
+      default:
+        return 'bg-gray-50';
+    }
+  };
+
+  const { data } = getSportData();
   const displayName = sportName === 'Swimming' ? 'Pools' : 'Courts';
 
   if (!sportName) {
@@ -256,7 +206,7 @@ function DisplayCourtContent() {
   }
 
   return (
-    <section className="relative bg-gray-50 min-h-screen py-12">
+    <section className={`relative ${getBackgroundColor()} min-h-screen py-12`}>
       {/* Header */}
       <div className="text-center mb-8 px-4">
         <div className="inline-block bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 px-8 rounded-lg shadow-lg mb-4">
@@ -279,10 +229,9 @@ function DisplayCourtContent() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {type === 'swimming' 
-              ? (data as SwimmingPool[]).map((pool) => <PoolCard key={pool.id} pool={pool} />)
-              : (data as Court[]).map((court, index) => <SportCard key={index} court={court} />)
-            }
+            {data.map((court, index) => (
+              <SportCard key={index} court={court} />
+            ))}
           </div>
         )}
       </div>
@@ -296,4 +245,4 @@ export default function DisplayCourt() {
       <DisplayCourtContent />
     </Suspense>
   );
-} 
+}

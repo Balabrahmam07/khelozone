@@ -1,8 +1,6 @@
-import type { NextConfig } from "next";
-
 const isProd = process.env.NODE_ENV === "production";
 
-const nextConfig: NextConfig = {
+const nextConfig: any = {
   output: "export", // Static export for GitHub Pages
   basePath: isProd ? "/khelozone" : "",
   assetPrefix: isProd ? "/khelozone/" : undefined,

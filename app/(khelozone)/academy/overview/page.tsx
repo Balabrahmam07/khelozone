@@ -1,3 +1,5 @@
+'use client';
+
 import DashboardCard from '@/app/components/dashboard/DashboardCard';
 import StatCard from '@/app/components/dashboard/StatCard';
 import { academyOperationalCards, academyOverviewMetrics } from '@/lib/platform-data';

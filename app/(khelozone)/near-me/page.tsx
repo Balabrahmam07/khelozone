@@ -1,12 +1,12 @@
 'use client';
 
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Navigation, Search, Save } from 'lucide-react';
 import VenueCard from '@/app/components/platform/VenueCard';
 import { sportCatalog, venueCatalog } from '@/lib/platform-data';
 
-export default function NearMePage() {
+function NearMeContent() {
   const searchParams = useSearchParams();
   
   // Initialize with URL params or defaults
@@ -152,5 +152,13 @@ export default function NearMePage() {
         {filtered.map((venue) => <VenueCard key={venue.id} venue={venue} isHighlighted={highlightedVenueId === venue.id} />)}
       </section>
     </div>
+  );
+}
+
+export default function NearMePage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center text-slate-500 dark:text-slate-400">Loading venues...</div>}>
+      <NearMeContent />
+    </Suspense>
   );
 }

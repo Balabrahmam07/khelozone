@@ -113,37 +113,10 @@ function BookingWizardContent() {
 
     setLoading(true);
     try {
-      const response = await fetch('/api/send-booking-notification', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          booking_details: {
-            booking_id: `BK${Math.floor(Math.random() * 10000).toString().padStart(4, '0')}`,
-            court_name: bookingData.courtName,
-            date: bookingData.date,
-            time: bookingData.time,
-            lanes: bookingData.lane,
-            user_name: bookingData.name,
-            user_email: bookingData.email,
-            phone_number: bookingData.phone,
-            total_price: bookingData.price,
-          },
-          send_email: true,
-          send_whatsapp: true
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`API returned status: ${response.status}`);
-      }
-
-      const contentType = response.headers.get('content-type');
-      if (contentType && contentType.includes('application/json')) {
-        const data = await response.json();
-        setNotificationSent(data.success);
-      } else {
-        setNotificationSent(false);
-      }
+      // Since the application uses a Static HTML Export for GitHub Pages,
+      // API routes are not supported. Simulating a successful booking locally.
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      setNotificationSent(true);
       setStep(4);
     } catch (error) {
       console.error('Error:', error);

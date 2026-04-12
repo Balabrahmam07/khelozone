@@ -75,7 +75,7 @@ export default function AdminAcademiesPage() {
   };
 
   const handleEditClick = (academy: LocalAcademy) => {
-    setEditingId(academy.id);
+    setEditingId(String(academy.id));
     setFormData({
       name: academy.name,
       location: academy.location,
@@ -151,7 +151,7 @@ export default function AdminAcademiesPage() {
     if (editingId) {
       setAcademies((current) =>
         current.map((a) =>
-          a.id === editingId
+          String(a.id) === editingId
             ? {
                 ...a,
                 name: formData.name,

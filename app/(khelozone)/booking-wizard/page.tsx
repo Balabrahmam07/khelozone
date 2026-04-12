@@ -2,7 +2,7 @@
 
 import { useState, useMemo, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ChevronRight, ChevronLeft, Check, Clock, MapPin, CalendarDays, ShieldCheck, User, Mail, Phone, Zap } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Check, Clock, MapPin, CalendarDays, ShieldCheck, User, Mail, Phone, Zap, Ticket } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 

@@ -1,11 +1,5 @@
-import React from 'react'
+import { redirect } from 'next/navigation';
 
-const academyPage = () => {
-  return (
-    <div>
-      AcademyPage
-    </div>
-  )
+export default function AcademyPage() {
+  redirect('/academy/overview');
 }
-
-export default academyPage

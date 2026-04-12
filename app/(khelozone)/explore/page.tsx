@@ -4,7 +4,6 @@ import { useMemo, useState, useRef, useEffect } from 'react';
 import VenueCard from '@/app/components/platform/VenueCard';
 import { venueCatalog } from '@/lib/platform-data';
 import FilterModal from "../../components/FilterModal"
-import SearchSports from "../../components/UserPage/SearchSports"
 import SportsMarquee from "../../components/landing/SportsMarquee"
 import PlayerDiscoverySection from "../../components/landing/PlayerDiscoverySection"
 
@@ -49,7 +48,6 @@ export default function ExplorePage() {
       />
 
       {/* Animation Sections */}
-      {/* <SearchSports /> */}
       <SportsMarquee />
 
       {/* Venues Grid */}

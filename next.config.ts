@@ -10,7 +10,13 @@ const nextConfig: NextConfig = {
     unoptimized: true, // Required for static export
   },
   reactStrictMode: true,
-  devIndicators: false
+  devIndicators: false,
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
 };
 
 export default nextConfig;

@@ -9,16 +9,16 @@ import { sports } from '@/lib/data';
 // Update the SportsCard to accept the correct prop names from your data
 const SportsCard = ({ n, e, img }: { n: string; e: string; img: string }) => {
   const router = useRouter();
-  
+
    const handleClick = () => {
-    // Navigate to same page but with sport parameter
-    router.push(`/DisplayCourt?name=${encodeURIComponent(n)}`);
-    };
-  
+    // Navigate to the near-me page with the sport pre-selected as a filter
+    router.push(`/near-me?sport=${encodeURIComponent(n)}&area=All%20areas`);
+  };
+
   return (
     <div 
       onClick={handleClick}
-      className='flex-shrink-0-w-[155px] bg-white border border-gray-200 rounded-[18px] overflow-hidden cursor-pointer hover:border-green-600 transition-colors'
+      className="flex-shrink-0 w-[155px] bg-white border border-gray-200 rounded-[18px] overflow-hidden cursor-pointer hover:border-green-600 transition-colors"
     >
       <div className="relative w-[155px] h-[88px] bg-green-50">
         <Image
@@ -30,18 +30,18 @@ const SportsCard = ({ n, e, img }: { n: string; e: string; img: string }) => {
         />
       </div>
       <div className="px-3 py-2">
-        <span className='text-[11px] font-bold text-gray-800'>{n}</span>
+        <span className="text-[11px] font-bold text-gray-800">{n}</span>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default function SportsMarquee() {
   const row1 = [...sports, ...sports, ...sports];
   const row2 = [...[...sports].reverse(), ...[...sports].reverse(), ...[...sports].reverse()];
-  
+
   return (
-    <section id="sports" className='bg-green-50 py-12 overflow-hidden'>
+    <section id="sports" className="bg-green-50 py-12 overflow-hidden">
       <div className="text-center mb-9 px-5">
         <p className="text-[11px] font-bold uppercase tracking-widest text-gray-500 mb-2">
           Supported Sports
@@ -81,5 +81,5 @@ export default function SportsMarquee() {
         </div>
       </div>
     </section>
-  )
+  );
 }

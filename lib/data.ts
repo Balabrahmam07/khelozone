@@ -260,3 +260,70 @@ export const swimmingPoolsDetailed: SwimmingPool[] = [
     img: "https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=600&auto=format&fit=crop&q=60"
   }
 ];
+
+export interface Academy {
+  id: string;
+  name: string;
+  location: string;
+  rating: number;
+  totalCourts: number;
+  sports: string[];
+  members: number;
+}
+
+export const academies: Academy[] = [
+  {
+    id: "AC-001",
+    name: "Elite Sports Academy",
+    location: "Hitech City, Hyderabad",
+    rating: 4.8,
+    totalCourts: 8,
+    sports: ["Cricket", "Badminton", "Tennis"],
+    members: 324
+  },
+  {
+    id: "AC-002",
+    name: "Champions Sports Hub",
+    location: "Gachibowli, Hyderabad",
+    rating: 4.7,
+    totalCourts: 12,
+    sports: ["Football", "Basketball", "Volleyball"],
+    members: 456
+  },
+  {
+    id: "AC-003",
+    name: "Pro Training Center",
+    location: "Madhapur, Hyderabad",
+    rating: 4.9,
+    totalCourts: 6,
+    sports: ["Tennis", "Badminton", "Table Tennis"],
+    members: 278
+  },
+  {
+    id: "AC-004",
+    name: "Youth Sports Complex",
+    location: "Jubilee Hills, Hyderabad",
+    rating: 4.6,
+    totalCourts: 10,
+    sports: ["Cricket", "Football", "Basketball"],
+    members: 512
+  },
+  {
+    id: "AC-005",
+    name: "Performance Academy",
+    location: "Kondapur, Hyderabad",
+    rating: 4.8,
+    totalCourts: 7,
+    sports: ["Swimming", "Badminton", "Hockey"],
+    members: 389
+  },
+  {
+    id: "AC-006",
+    name: "Metropolitan Sports Club",
+    location: "Financial District, Hyderabad",
+    rating: 4.5,
+    totalCourts: 9,
+    sports: ["Cricket", "Tennis", "Volleyball"],
+    members: 421
+  }
+];

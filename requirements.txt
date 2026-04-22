@@ -1,0 +1,35 @@
+# KheloZone Booking Notification Agent - Requirements
+# Install these packages: pip install -r requirements.txt
+
+# Core Dependencies
+fastapi==0.104.1
+uvicorn==0.24.0
+python-dotenv==1.0.0
+pydantic==2.4.2
+
+# Email Services
+python-smtplib>=1.0.0
+
+# WhatsApp & SMS Integration
+twilio==8.10.0
+requests==2.31.0
+
+# Async Support
+aiohttp==3.9.1
+asyncio==3.4.3
+
+# Data Processing & Utilities
+python-multipart==0.0.6
+
+# Type Checking (Optional)
+mypy==1.7.1
+types-requests==2.31.0.10
+
+# Testing (Optional)
+pytest==7.4.3
+pytest-asyncio==0.21.1
+
+# Development (Optional)
+black==23.12.0
+isort==5.13.2
+pylint==3.0.3

@@ -1,11 +1,5 @@
-import React from 'react'
+import { redirect } from 'next/navigation';
 
-const adminPage = () => {
-  return (
-    <div>
-      AdminPage
-    </div>
-  )
+export default function AdminPage() {
+  redirect('/admin/dashboard');
 }
-
-export default adminPage

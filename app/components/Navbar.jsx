@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Sun, Moon } from "lucide-react";
 
 
 /*
 User Access
  */
 const userNavItems = [
-  { label: "Home", href: "/" },
+
   { label: "Explore", href: "/explore" },
   { label: "My Bookings", href: "/bookings" },
   { label: "Near Me", href: "/near-me" },
@@ -23,7 +24,7 @@ const userNavItems = [
 Admin Access
  */
 const adminNavItems = [
-  { label: "Home", href: "/" },
+
   { label: "Dashboard", href: "/admin/dashboard" },
   { label: "Analytics", href: "/admin/analytics" },
   { label: "Academies", href: "/admin/academies" },
@@ -37,7 +38,7 @@ const adminNavItems = [
 Academy Access
  */
 const academyNavItems = [
-  { label: "Home", href: "/" },
+
   { label: "Overview", href: "/academy/overview" },
   { label: "Slot Manager", href: "/academy/slots" },
   { label: "Courts", href: "/academy/courts" },
@@ -199,7 +200,7 @@ const Navbar = () => {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 shadow-sm backdrop-blur dark:border-[#2a2d3a] dark:bg-[#11151d]/95">
-    {/* Icon and Name  */}
+        {/* Icon and Name  */}
         <div className="mx-auto flex h-16 max-w-screen-2xl items-center gap-3 px-4 sm:px-5">
           <Link href="/" className="flex shrink-0 items-center gap-3 no-underline">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-600 text-xs font-bold text-white shadow-sm">
@@ -232,7 +233,26 @@ const Navbar = () => {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-2" ref={dropdownRef}>
+          <div className="ml-auto flex items-center gap-3" ref={dropdownRef}>
+            {/* Animated Theme Toggle */}
+            <button
+              type="button"
+              onClick={() => setDarkMode(!darkMode)}
+              className="relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full bg-gray-200 transition-colors duration-500 focus:outline-none dark:bg-[#202634] hover:bg-gray-300 dark:hover:bg-slate-800"
+              aria-label="Toggle dark mode"
+            >
+              <span
+                className={`pointer-events-none flex h-6 w-6 transform items-center justify-center rounded-full shadow-md ring-0 transition-transform duration-500 ease-in-out ${darkMode ? "translate-x-7 bg-slate-800" : "translate-x-1 bg-white"
+                  }`}
+              >
+                {darkMode ? (
+                  <Moon className="h-3.5 w-3.5 text-purple-400 transition-opacity duration-500" />
+                ) : (
+                  <Sun className="h-3.5 w-3.5 text-amber-500 transition-opacity duration-500" />
+                )}
+              </span>
+            </button>
+
             <div className="hidden items-center gap-3 px-1 py-1 lg:flex">
               <div className="hidden min-w-0 lg:flex lg:flex-col lg:items-end">
                 <span className="max-w-[180px] truncate text-sm font-semibold text-gray-900 dark:text-gray-100">
@@ -302,25 +322,6 @@ const Navbar = () => {
                       <span>{item.label}</span>
                     </Link>
                   ))}
-
-                  <div className="mt-1 flex items-center gap-3 rounded-2xl bg-gray-50 px-3 py-3 text-[14px] text-gray-700 dark:bg-[#202634] dark:text-gray-200">
-                    <span className="flex-1">Theme</span>
-                    <button
-                      type="button"
-                      onClick={() => setDarkMode((value) => !value)}
-                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                        darkMode ? "bg-green-600" : "bg-gray-300"
-                      }`}
-                      aria-label="Toggle theme"
-                      aria-pressed={darkMode}
-                    >
-                      <span
-                        className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
-                          darkMode ? "translate-x-5" : "translate-x-0.5"
-                        }`}
-                      />
-                    </button>
-                  </div>
                 </div>
 
                 <div className="border-t border-gray-100 px-3 py-3 dark:border-[#2a2d3a]">
@@ -353,8 +354,8 @@ const Navbar = () => {
             }}
           />
 
-          <aside className="absolute right-0 top-0 z-20 flex h-full w-[min(88vw,360px)] flex-col border-l border-gray-200 bg-white shadow-2xl dark:border-[#2a2d3a] dark:bg-[#171c26]">
-            <div className="border-b border-gray-100 px-5 py-5 dark:border-[#2a2d3a]">
+          <aside className="absolute right-0 top-0 z-20 flex h-full w-[min(88vw,360px)] flex-col border-l border-white/40 bg-white/80 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] backdrop-blur-3xl dark:border-white/10 dark:bg-[#171c26]/80">
+            <div className="border-b border-gray-200/50 px-5 py-5 dark:border-white/5">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
@@ -386,8 +387,8 @@ const Navbar = () => {
                     key={item.href}
                     className={
                       isActive(item.href)
-                        ? "flex w-full items-center rounded-2xl bg-violet-50 px-4 py-3 text-sm font-semibold text-violet-700 dark:bg-violet-900/20 dark:text-violet-300"
-                        : "flex w-full items-center rounded-2xl px-4 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5"
+                        ? "flex w-full items-center rounded-2xl border border-violet-500/20 bg-violet-50/50 px-4 py-3 text-sm font-semibold text-violet-700 shadow-sm backdrop-blur-md dark:border-violet-400/20 dark:bg-violet-900/30 dark:text-violet-300"
+                        : "flex w-full items-center rounded-2xl border border-transparent px-4 py-3 text-sm font-medium text-gray-700 transition-all hover:border-gray-200/50 hover:bg-gray-100/50 hover:shadow-sm hover:backdrop-blur-md dark:text-gray-300 dark:hover:border-white/10 dark:hover:bg-white/5"
                     }
                     onClick={() => setMobileMenuOpen(false)}
                   >
@@ -396,11 +397,11 @@ const Navbar = () => {
                 ))}
               </div>
 
-              <div className="mt-6 border-t border-gray-100 pt-4 dark:border-[#2a2d3a]">
+              <div className="mt-6 border-t border-gray-200/50 pt-4 dark:border-white/5">
                 <div className="flex justify-center">
                   <button
                     type="button"
-                    className="rounded-full p-1 transition-colors hover:bg-gray-100 dark:hover:bg-white/5"
+                    className="rounded-full border border-white/40 bg-white/20 p-1 shadow-sm backdrop-blur-md transition-all hover:scale-105 hover:bg-white/40 hover:shadow-md dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
                     onClick={handleMobileProfileToggle}
                     aria-label="Open mobile profile menu"
                     aria-expanded={mobileProfileOpen}
@@ -410,13 +411,13 @@ const Navbar = () => {
                 </div>
 
                 {mobileProfileOpen && (
-                  <div className="mt-4 rounded-[24px] border border-gray-100 bg-gray-50/80 p-3 dark:border-[#2a2d3a] dark:bg-white/5">
+                  <div className="mt-4 rounded-[24px] border border-white/40 bg-white/40 p-3 shadow-inner backdrop-blur-md dark:border-white/10 dark:bg-white/5">
                     <div className="flex flex-col">
                       {quickLinks.map((item) => (
                         <Link
                           href={item.href}
                           key={item.label}
-                          className="rounded-2xl px-3 py-2.5 text-[14px] text-gray-700 no-underline transition-colors hover:bg-white dark:text-gray-200 dark:hover:bg-[#202634]"
+                          className="rounded-2xl px-3 py-2.5 text-[14px] text-gray-700 no-underline transition-all hover:bg-white/60 hover:shadow-sm dark:text-gray-200 dark:hover:bg-white/10"
                           onClick={() => {
                             setMobileProfileOpen(false);
                             setMobileMenuOpen(false);
@@ -427,28 +428,9 @@ const Navbar = () => {
                       ))}
                     </div>
 
-                    <div className="mt-2 flex items-center gap-3 rounded-2xl bg-white px-3 py-3 text-[14px] text-gray-700 dark:bg-[#202634] dark:text-gray-200">
-                      <span className="flex-1">Theme</span>
-                      <button
-                        type="button"
-                        onClick={() => setDarkMode((value) => !value)}
-                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                          darkMode ? "bg-green-600" : "bg-gray-300"
-                        }`}
-                        aria-label="Toggle theme"
-                        aria-pressed={darkMode}
-                      >
-                        <span
-                          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
-                            darkMode ? "translate-x-5" : "translate-x-0.5"
-                          }`}
-                        />
-                      </button>
-                    </div>
-
                     <button
                       type="button"
-                      className="mt-2 w-full rounded-2xl px-3 py-3 text-left text-[14px] font-semibold text-red-500 transition-colors hover:bg-red-50 dark:hover:bg-red-900/20"
+                      className="mt-2 w-full rounded-2xl px-3 py-3 text-left text-[14px] font-semibold text-red-500 transition-all hover:bg-red-50/60 hover:shadow-sm dark:hover:bg-red-900/20"
                       onClick={() => {
                         setMobileProfileOpen(false);
                         setMobileMenuOpen(false);

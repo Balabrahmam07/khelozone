@@ -23,19 +23,18 @@ export default function VenueCard({
   onFavoriteToggle,
 }: VenueCardProps) {
   const router = useRouter();
-  
+
   const handleBooking = () => {
     const bookingUrl = `/booking-wizard?court=${encodeURIComponent(venue.name)}&slots=${encodeURIComponent('6:00 PM - 7:00 PM')}&slotCount=1&pricePerHour=${encodeURIComponent(`Rs ${venue.price}/hr`)}&totalPrice=${venue.price}&venueId=${encodeURIComponent(venue.id)}`;
     router.push(bookingUrl);
   };
 
   return (
-    <article id={`venue-${venue.id}`} className={`relative overflow-hidden rounded-[28px] border transition-all duration-500 ease-out backdrop-blur group ${
-      isHighlighted
+    <article id={`venue-${venue.id}`} className={`relative overflow-hidden rounded-[28px] border transition-all duration-500 ease-out backdrop-blur group ${isHighlighted
         ? 'border-teal-400 bg-white/95 shadow-[0_0_30px_rgba(20,184,166,0.3)] dark:border-teal-500 dark:bg-slate-800/90 dark:shadow-[0_0_30px_rgba(20,184,166,0.2)] ring-2 ring-teal-400/50 scale-[1.02] -translate-y-2'
         : 'border-white/60 bg-white/90 shadow-sm hover:-translate-y-2 hover:scale-[1.02] hover:border-teal-500/30 hover:shadow-[0_20px_40px_-15px_rgba(20,184,166,0.25)] dark:border-white/10 dark:bg-slate-900/80 dark:hover:border-teal-400/30 dark:hover:shadow-[0_20px_40px_-15px_rgba(20,184,166,0.15)]'
-    }`}>
-      <div className={`relative overflow-hidden ${compact ? 'h-44' : 'h-52'}`}>
+      }`}>
+      <div className={`relative overflow-hidden ${compact ? 'h-36' : 'h-52'}`}>
         <Image
           src={venue.img}
           alt={venue.name}
@@ -73,40 +72,58 @@ export default function VenueCard({
               <Star className="h-4 w-4 fill-current text-amber-300" />
               {venue.rating.toFixed(1)}
             </div>
-            <p className="text-xs text-white/75">{venue.slots} slots live</p>
+            <p className="text-xs text-white/75">{venue.slots} slots</p>
           </div>
         </div>
       </div>
 
-      <div className="space-y-5 p-5">
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
-            <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Distance</p>
-            <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+      <div className={`space-y-4 ${compact ? 'p-4' : 'p-5'}`}>
+        {compact ? (
+          <div className="flex flex-wrap items-center justify-between gap-y-2 border-b border-slate-100 pb-3 dark:border-slate-800">
+            <div className="flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-300">
               <MapPin className="h-4 w-4 text-teal-500" />
               {venue.dist}
-            </p>
+            </div>
+            <div className="text-sm font-bold text-slate-900 dark:text-white">
+              Rs {venue.price}/hr
+            </div>
+            <div className="flex w-full items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
+              <TimerReset className="h-3.5 w-3.5 text-emerald-500" />
+              {venue.slots} slots open
+            </div>
           </div>
-          <div className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
-            <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Price</p>
-            <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Rs {venue.price}/hr</p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
+              <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Distance</p>
+              <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                <MapPin className="h-4 w-4 text-teal-500" />
+                {venue.dist}
+              </p>
+            </div>
+            <div className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
+              <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Price</p>
+              <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-white">Rs {venue.price}/hr</p>
+            </div>
+            <div className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
+              <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Availability</p>
+              <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                <TimerReset className="h-4 w-4 text-emerald-500" />
+                {venue.slots} open
+              </p>
+            </div>
           </div>
-          <div className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-slate-800/70">
-            <p className="text-xs uppercase tracking-[0.18em] text-slate-400">Availability</p>
-            <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
-              <TimerReset className="h-4 w-4 text-emerald-500" />
-              {venue.slots} open
-            </p>
-          </div>
-        </div>
+        )}
 
-        <div className="flex flex-wrap gap-2">
-          {venue.features.map((feature) => (
-            <span key={feature} className="rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-700 dark:bg-teal-500/10 dark:text-teal-300">
-              {feature}
-            </span>
-          ))}
-        </div>
+        {!compact && (
+          <div className="flex flex-wrap gap-2">
+            {venue.features.map((feature) => (
+              <span key={feature} className="rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-700 dark:bg-teal-500/10 dark:text-teal-300">
+                {feature}
+              </span>
+            ))}
+          </div>
+        )}
 
         <button onClick={handleBooking} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal-500 px-4 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-teal-400 hover:shadow-[0_0_20px_rgba(20,184,166,0.4)] dark:bg-teal-600 dark:hover:bg-teal-500 shadow-md">
           <Zap className="h-4 w-4" />

@@ -8,7 +8,7 @@ import { sportCatalog, venueCatalog } from '@/lib/platform-data';
 
 function NearMeContent() {
   const searchParams = useSearchParams();
-  
+
   // Initialize with URL params or defaults
   const [area, setArea] = useState(() => {
     const param = searchParams.get('area');
@@ -83,10 +83,8 @@ function NearMeContent() {
       <section className="grid gap-6 rounded-[36px] border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950 lg:grid-cols-[1.15fr_0.85fr] lg:p-8">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-teal-600 dark:text-teal-300">Near me</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">Find playable slots around your current area.</h1>
-          <p className="mt-4 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
-            This page mirrors the near-me discovery experience and keeps filters for place, rating, and cost so players can go straight from search to booking.
-          </p>
+
+
 
           <div className="mt-6 flex flex-wrap gap-3">
             <button onClick={() => setLocationReady(true)} className="inline-flex items-center gap-2 rounded-full bg-teal-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-teal-600 dark:bg-teal-600 dark:hover:bg-teal-700 shadow-md">
@@ -148,8 +146,8 @@ function NearMeContent() {
         </div>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {filtered.map((venue) => <VenueCard key={venue.id} venue={venue} isHighlighted={highlightedVenueId === venue.id} />)}
+      <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {filtered.map((venue) => <VenueCard key={venue.id} venue={venue} isHighlighted={highlightedVenueId === venue.id} compact />)}
       </section>
     </div>
   );

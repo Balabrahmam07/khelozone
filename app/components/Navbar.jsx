@@ -10,7 +10,7 @@ import { Sun, Moon } from "lucide-react";
 User Access
  */
 const userNavItems = [
-  { label: "Home", href: "/" },
+
   { label: "Explore", href: "/explore" },
   { label: "My Bookings", href: "/bookings" },
   { label: "Near Me", href: "/near-me" },
@@ -24,7 +24,7 @@ const userNavItems = [
 Admin Access
  */
 const adminNavItems = [
-  { label: "Home", href: "/" },
+
   { label: "Dashboard", href: "/admin/dashboard" },
   { label: "Analytics", href: "/admin/analytics" },
   { label: "Academies", href: "/admin/academies" },
@@ -38,7 +38,7 @@ const adminNavItems = [
 Academy Access
  */
 const academyNavItems = [
-  { label: "Home", href: "/" },
+
   { label: "Overview", href: "/academy/overview" },
   { label: "Slot Manager", href: "/academy/slots" },
   { label: "Courts", href: "/academy/courts" },
@@ -200,7 +200,7 @@ const Navbar = () => {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 shadow-sm backdrop-blur dark:border-[#2a2d3a] dark:bg-[#11151d]/95">
-    {/* Icon and Name  */}
+        {/* Icon and Name  */}
         <div className="mx-auto flex h-16 max-w-screen-2xl items-center gap-3 px-4 sm:px-5">
           <Link href="/" className="flex shrink-0 items-center gap-3 no-underline">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-600 text-xs font-bold text-white shadow-sm">
@@ -242,9 +242,8 @@ const Navbar = () => {
               aria-label="Toggle dark mode"
             >
               <span
-                className={`pointer-events-none flex h-6 w-6 transform items-center justify-center rounded-full shadow-md ring-0 transition-transform duration-500 ease-in-out ${
-                  darkMode ? "translate-x-7 bg-slate-800" : "translate-x-1 bg-white"
-                }`}
+                className={`pointer-events-none flex h-6 w-6 transform items-center justify-center rounded-full shadow-md ring-0 transition-transform duration-500 ease-in-out ${darkMode ? "translate-x-7 bg-slate-800" : "translate-x-1 bg-white"
+                  }`}
               >
                 {darkMode ? (
                   <Moon className="h-3.5 w-3.5 text-purple-400 transition-opacity duration-500" />
@@ -388,8 +387,8 @@ const Navbar = () => {
                     key={item.href}
                     className={
                       isActive(item.href)
-                          ? "flex w-full items-center rounded-2xl border border-violet-500/20 bg-violet-50/50 px-4 py-3 text-sm font-semibold text-violet-700 shadow-sm backdrop-blur-md dark:border-violet-400/20 dark:bg-violet-900/30 dark:text-violet-300"
-                          : "flex w-full items-center rounded-2xl border border-transparent px-4 py-3 text-sm font-medium text-gray-700 transition-all hover:border-gray-200/50 hover:bg-gray-100/50 hover:shadow-sm hover:backdrop-blur-md dark:text-gray-300 dark:hover:border-white/10 dark:hover:bg-white/5"
+                        ? "flex w-full items-center rounded-2xl border border-violet-500/20 bg-violet-50/50 px-4 py-3 text-sm font-semibold text-violet-700 shadow-sm backdrop-blur-md dark:border-violet-400/20 dark:bg-violet-900/30 dark:text-violet-300"
+                        : "flex w-full items-center rounded-2xl border border-transparent px-4 py-3 text-sm font-medium text-gray-700 transition-all hover:border-gray-200/50 hover:bg-gray-100/50 hover:shadow-sm hover:backdrop-blur-md dark:text-gray-300 dark:hover:border-white/10 dark:hover:bg-white/5"
                     }
                     onClick={() => setMobileMenuOpen(false)}
                   >

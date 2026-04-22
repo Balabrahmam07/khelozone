@@ -58,27 +58,27 @@ export default function ExplorePage() {
         </div>
 
         {/* Premium horizontal swiper with native trackpad scroll and JS auto-slide */}
-        <div 
-          className="relative -mx-4 w-[calc(100%+2rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)]" 
-          style={{ 
-            maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)', 
-            WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)' 
+        <div
+          className="relative -mx-4 w-[calc(100%+2rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)]"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)'
           }}
         >
-          <div 
+          <div
             ref={scrollRef}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onTouchStart={() => setIsPaused(true)}
             onTouchEnd={() => setIsPaused(false)}
-            className="flex w-full gap-6 overflow-x-auto px-[5%] py-6 pb-12 scrollbar-hide" 
+            className="flex w-full gap-6 overflow-x-auto px-[5%] py-6 pb-12 scrollbar-hide"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {[...filteredVenues, ...filteredVenues, ...filteredVenues, ...filteredVenues, ...filteredVenues, ...filteredVenues, ...filteredVenues, ...filteredVenues].map((venue, i) => (
-              <div 
-                key={`${venue.id}-${i}`} 
-                className="w-[85vw] max-w-[420px] flex-shrink-0 transition-all duration-500 ease-out hover:z-10" 
-                style={{ 
+              <div
+                key={`${venue.id}-${i}`}
+                className="w-[85vw] max-w-[420px] flex-shrink-0 transition-all duration-500 ease-out hover:z-10"
+                style={{
                   animation: `slideIn3D 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${i * 50}ms both`,
                   perspective: '1000px'
                 }}
@@ -88,8 +88,9 @@ export default function ExplorePage() {
             ))}
           </div>
         </div>
-        
-        <style dangerouslySetInnerHTML={{__html: `
+
+        <style dangerouslySetInnerHTML={{
+          __html: `
           @keyframes slideIn3D {
             0% { opacity: 0; transform: translateX(150px) scale(0.9) rotateY(-10deg); }
             100% { opacity: 1; transform: translateX(0) scale(1) rotateY(0); }
